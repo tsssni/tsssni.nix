@@ -400,14 +400,16 @@ in
     home = {
       packages =
         with pkgs;
-        lib.optionals cfg.desktop [
+        [
+          dconf
+        ]
+        ++ lib.optionals cfg.desktop [
           niri
           kwin
           april-shell
           xwayland-satellite
           wl-clipboard
           xdg-utils
-          dconf
         ];
       pointerCursor = lib.mkIf (cfg.cursor.package != null) (
         {
