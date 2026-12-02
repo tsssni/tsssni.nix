@@ -11,6 +11,7 @@
   withOpenjpeg = false;
   withOpenmpt = false;
   withRist = false;
+  withRubberband = false;
   withSpeex = false;
   withSrt = false;
   withSsh = false;

@@ -30,11 +30,16 @@ let
         libGL
       ]
     else
-      lib.remove pkgs.networkmanager (default pkgs);
+      lib.subtractLists [
+        pkgs.networkmanager
+        pkgs.rdma-core
+      ] (default pkgs);
 
   targetPkgs =
     default: pkgs:
     lib.subtractLists [
+      pkgs.networkmanager
+      pkgs.rdma-core
       pkgs.zenity
       pkgs.xdg-utils
     ] (default pkgs)
