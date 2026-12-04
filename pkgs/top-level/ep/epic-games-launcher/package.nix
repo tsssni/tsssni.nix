@@ -25,10 +25,10 @@
 }:
 let
   pname = "epic-games-launcher";
-  version = "0.123.0";
-  build = "gee1223b";
-  linuxHash = "sha256-H3hjlMr4wvaU54H3H/NLF7x+n53njlEDYstTagBsgwc=";
-  darwinHash = "sha256-ZdIm7C/kd7oGLzIhaaQffwuyZH5ZlGZUULeYzO9gmkY=";
+  version = "0.127.0";
+  build = "gc5cf008";
+  linuxHash = "sha256-JwnWF6nRKBdjOgPq731xD/EGrSW4RhhoG3ybaa0D4EE=";
+  darwinHash = "sha256-4b0aOoUVN/5SVSw6dQvXesm2RFCx3LEpF8YyAeAAxzY=";
 
   baseUrl = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${version}%2B${build}";
 

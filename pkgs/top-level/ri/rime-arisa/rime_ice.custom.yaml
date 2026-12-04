@@ -6,7 +6,7 @@ patch:
     - { when: always, accept: Control+space, select: english }
   "switches/@0/states": [ 文, AL ]
   "switches/@0/abbrev": [ 文, AL ]
-  "switches/@0/reset": 0
+  "switches/@0/reset": 1
   "switches/@next":
     name: ascii_punct
     reset: 1
