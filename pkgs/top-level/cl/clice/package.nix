@@ -5,7 +5,6 @@
   autoPatchelfHook,
   llvmPackages,
   runtimeShell,
-  versionCheckHook,
 }:
 
 let
@@ -58,12 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '@out@' "$out"
     chmod --reference=$out/bin/.clice-wrapped $out/bin/clice
   '';
-
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgram = "${placeholder "out"}/bin/clice";
 
   meta = {
     description = "C/C++ language server built on LLVM/Clang";

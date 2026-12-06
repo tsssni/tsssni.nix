@@ -23,6 +23,7 @@
       xdg-utils = xdg-utils-perless;
     };
     core = [
+      coreutils-full
       cpio
       gnupatch
       host

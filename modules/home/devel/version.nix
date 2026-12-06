@@ -76,7 +76,10 @@ in
       direnv = {
         enable = true;
         enableNushellIntegration = shellCfg.enable;
-        nix-direnv.enable = true;
+        nix-direnv = {
+          enable = true;
+          package = pkgs.nix-direnv.override { nix = pkgs.nixVersions.latest; };
+        };
       };
     };
   };

@@ -72,6 +72,7 @@ in
       qt6.qtwayland
     ];
     core = [
+      coreutils-full
       cpio
       gnupatch
       host

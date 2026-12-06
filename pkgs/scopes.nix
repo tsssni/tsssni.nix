@@ -1,6 +1,6 @@
-lib:
+lib: pred:
 let
-  byName = import ./by-name.nix lib;
+  byName = import ./by-name.nix lib pred;
   filter =
     overlay: select: pkgs:
     pkgs |> select |> lib.getAttrs (overlay { } { } |> builtins.attrNames);
@@ -19,7 +19,9 @@ in
   gstPackages = rec {
     set = byName ./gst;
     collect = filter set (pkgs: pkgs.gstPackages);
-    merge = final: _: { gstPackages = lib.makeScope final.newScope (self: set self { }); };
+    merge = final: prev: {
+      gstPackages = (prev.gstPackages or (lib.makeScope final.newScope (_: { }))).overrideScope set;
+    };
   };
   jovianPackages = rec {
     set = byName ./jovian;

@@ -25,13 +25,13 @@ let
     "tsssni.cachix.org-1:LMXr408+oLBpr9IkXMxT6L6F3lJuVPvev8oTf9zQnB0="
   ];
   packages = with pkgs; [
-    nix
+    nixVersions.latest
     nh
   ];
 
   systemCfg = {
     nix = {
-      package = pkgs.nix;
+      package = pkgs.nixVersions.latest;
       settings = {
         experimental-features = features;
         narinfo-cache-positive-ttl = 0;
@@ -62,18 +62,14 @@ let
         setNixPath = false;
       };
       overlays = with args.inputs; [
-        (final: prev: {
-          nix = prev.nixVersions.latest;
-          gtk2 = prev.writeShellScriptBin "gtk-query-immodules-2.0" "";
-          coreutils-full = final.coreutils;
-        })
-        self.overlays.default
+        self.overlays.extensions
+        self.overlays.overrides
       ];
     };
 
     environment = {
       defaultPackages = [ ];
-      systemPackages = packages;
+      systemPackages = packages ++ lib.optional (args.distro == "nixos") pkgs.coreutils;
     };
 
     documentation = {

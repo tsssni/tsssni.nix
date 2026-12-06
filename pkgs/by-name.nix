@@ -1,4 +1,4 @@
-lib: baseDirectory:
+lib: pred: baseDirectory:
 let
   namesForShard =
     shard: type:
@@ -23,4 +23,5 @@ let
     self: super: name: file:
     self.callPackage file (homonym super name file);
 in
-self: super: lib.mapAttrs (callByName self super) packageFiles
+self: super:
+packageFiles |> lib.filterAttrs (name: _: pred super name) |> lib.mapAttrs (callByName self super)

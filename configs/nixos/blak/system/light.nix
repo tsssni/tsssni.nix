@@ -18,6 +18,7 @@
       systemdMinimal = systemd-minimal-lean;
     };
     core = [
+      coreutils-full
       cpio
       gnupatch
       host

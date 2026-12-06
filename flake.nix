@@ -62,7 +62,10 @@
         system:
         import inputs.nixpkgs {
           inherit system;
-          overlays = [ self.overlays.default ];
+          overlays = with self.overlays; [
+            extensions
+            overrides
+          ];
           config.allowUnfree = true;
         };
 
@@ -102,10 +105,11 @@
 
       flake = {
         lib = import ./lib lib;
-        scopes = import ./pkgs/scopes.nix lib;
+        scopes = import ./pkgs/scopes.nix lib (_: _: true);
         overlays = {
-          tsssni = collectOverlays self.scopes;
-          default = self.overlays.tsssni;
+          extensions = collectOverlays (import ./pkgs/scopes.nix lib (super: name: !(super ? ${name})));
+          overrides = collectOverlays (import ./pkgs/scopes.nix lib (super: name: super ? ${name}));
+          default = self.overlays.extensions;
         };
         nixosModules = {
           tsssni = import ./modules/nixos;
