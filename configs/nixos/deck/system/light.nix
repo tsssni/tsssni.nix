@@ -7,7 +7,7 @@
   tsssni.infra.light = with pkgs; {
     enable = true;
     replace = {
-      boost189 = boost189_1;
+      boost193 = boosta;
       gettext = gettext-runtime;
       glibc = glibc-utf8;
       gtk3 = gtk3_1;

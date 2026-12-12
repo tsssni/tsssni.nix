@@ -47,7 +47,7 @@ in
     enable = true;
     replace = {
       adwaita-icon-theme = adwaita-icons;
-      boost189 = boost189_1;
+      boost193 = boosta;
       "ffmpeg.lib" = ffmpeg-decode.lib;
       gettext = gettext-runtime;
       glibc = glibc-utf8;

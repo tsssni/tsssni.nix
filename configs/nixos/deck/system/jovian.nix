@@ -27,6 +27,7 @@
       updater.splash = "jovian";
       user = "deck";
     };
+    steamos.enableHdmiCecIntegration = false;
   };
 
   hardware = {

@@ -27,7 +27,7 @@
     infra.light = {
       enable = true;
       replace = with pkgs; {
-        boost189 = boost189_1;
+        boost193 = boosta;
         gettext = gettext-runtime;
         glibc = glibc-utf8;
         icu = icu-en;

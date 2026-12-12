@@ -4,11 +4,11 @@
   buildEnv,
   runCommand,
   librime,
-  boost189_1,
+  boosta,
   rime-data,
 }:
 let
-  librime' = librime.override { boost = boost189_1; };
+  librime' = librime.override { boost = boosta; };
   env.meta = { inherit (librime'.meta) platforms; };
 
   paths = [

@@ -1,7 +1,7 @@
 {
-  boost189,
+  boost193,
 }:
-boost189.override {
+boost193.override {
   extraB2Args = map (l: "--without-${l}") [
     "atomic"
     "charconv"

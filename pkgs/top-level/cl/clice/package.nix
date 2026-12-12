@@ -8,7 +8,7 @@
 }:
 
 let
-  version = "1.0.0";
+  version = "1.2.0";
 
   targets = {
     x86_64-linux = "x86_64-unknown-linux-gnu";

@@ -38,7 +38,7 @@ in
   tsssni.infra.light = with pkgs; {
     enable = true;
     replace = {
-      boost189 = boost189_1;
+      boost193 = boosta;
       gettext = gettext-runtime;
       ncurses = ncurses-alacritty;
     };
