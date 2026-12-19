@@ -25,10 +25,10 @@
 }:
 let
   pname = "epic-games-launcher";
-  version = "0.134.0";
-  build = "gbf12404";
-  linuxHash = "sha256-oTaojCEUJ6MRlc/lC4F5mL1akZlZrmUPL1WhyI0tqFY=";
-  darwinHash = "sha256-XPCoA2R6Q0nVPpJ8nv6t9OZb1Fl3fl8SUc95xyu+QQA=";
+  version = "0.139.0";
+  build = "g4a988bb";
+  linuxHash = "sha256-9pkGu0u60zAeh328FZ4/CwfV0SvFeRVztNmXx9qByXM=";
+  darwinHash = "sha256-C30vAOAsnfSZAfy5OpMEhDMS2jPD17e2ouokiChCeXA=";
 
   baseUrl = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${version}%2B${build}";
 
@@ -41,6 +41,7 @@ let
       "aarch64-darwin"
       "x86_64-linux"
     ];
+    hydraPlatforms = [ ];
     mainProgram = pname;
   };
 

@@ -159,6 +159,7 @@ in
           advanced_mouse_actions = false;
           scroll_mode_sync = false;
           attention.enabled = false;
+          nested_session_handling = "fullscreen";
         };
         extraConfig = ''
           keybinds clear-defaults=true {

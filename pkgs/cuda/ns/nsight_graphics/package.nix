@@ -112,6 +112,7 @@ stdenv.mkDerivation {
     license = lib.licenses.unfree;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
+    hydraPlatforms = [ ];
     mainProgram = "ngfx-ui";
   };
 }

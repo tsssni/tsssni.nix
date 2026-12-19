@@ -99,9 +99,19 @@ def "main substitute" [] {
 }
 
 def "main build" [attr: string] {
-  print $"::group::nix build .#($attr)"
-  nix build --no-link $".#($attr)"
+  print $"::group::nix build .#($attr)^*"
+  let out = nix build --no-link --print-out-paths $".#($attr)^*"
+  $out | save --force ($env.RUNNER_TEMP | path join "outputs")
   print "::endgroup::"
+}
+
+def "main push" [] {
+  let paths = open ($env.RUNNER_TEMP | path join "outputs") | lines | where ($it | is-not-empty)
+  if ($paths | is-not-empty) {
+    print $"::group::cachix push ($env.CACHIX_CACHE)"
+    cachix push $env.CACHIX_CACHE ...$paths
+    print "::endgroup::"
+  }
 }
 
 const runners = {
@@ -113,8 +123,8 @@ const runners = {
 
 const stages = 8
 
-def entry [system: string, name: string, attr: string] {
-  $runners | get $system | merge { name: $name, attr: $attr }
+def entry [system: string, name: string, attr: string, push: bool] {
+  $runners | get $system | merge { name: $name, attr: $attr, push: $push }
 }
 
 def "main matrix" [] {
@@ -166,7 +176,7 @@ def "main matrix" [] {
       let include = (
         $jobs
         | where { |j| ($levels | where drv == $j.drv | first | get stage) == $s }
-        | each { |j| entry $j.system $j.name $"hydraJobs.($j.name)" }
+        | each { |j| entry $j.system $j.name $"hydraJobs.($j.name)" true }
       )
       { key: $"stage($s)", include: $include }
     }
@@ -184,7 +194,7 @@ def "main matrix" [] {
     | each { |t|
       nix eval --json $".#($t.kind)" --apply builtins.attrNames
       | from json
-      | each { |n| entry $t.system $"($t.kind).($n)" $"($t.kind).($n).($t.attr)" }
+      | each { |n| entry $t.system $"($t.kind).($n)" $"($t.kind).($n).($t.attr)" false }
     }
     | flatten
   )

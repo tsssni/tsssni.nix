@@ -24,6 +24,7 @@ runCommandLocal
     ];
     meta = removeAttrs (drv.meta or { }) [ "outputsToInstall" ] // {
       platforms = drv.meta.platforms or lib.platforms.all;
+      hydraPlatforms = [ ];
     };
   }
   ''
