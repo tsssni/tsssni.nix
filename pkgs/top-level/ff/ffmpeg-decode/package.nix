@@ -4,7 +4,6 @@
 (ffmpeg.override {
   withAom = false;
   withBluray = false;
-  withGmp = false;
   withMp3lame = false;
   withOpenapv = false;
   withOpencl = false;
