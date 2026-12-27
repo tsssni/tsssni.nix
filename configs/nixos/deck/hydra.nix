@@ -11,7 +11,6 @@
     mesa = config.hardware.graphics.package;
     radv = pkgs.jovianPackages.mesa-radv;
     scx = pkgs.scx.rustscheds;
-    weston = pkgs.weston;
     nu-completions = config.home-manager.users.deck.tsssni.intef.shell.completions;
     jovian = pkgs.linkFarmFromDrvs "jovian" (
       with pkgs.jovianPackages;
