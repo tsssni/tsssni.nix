@@ -97,7 +97,6 @@ let
       null;
 
   ibusRime = pkgs.ibus-engines.rime.override {
-    inherit (pkgs.rime-arisa) librime;
     rimeDataPkgs = [ pkgs.rime-arisa ];
   };
   ibusCfg = {
@@ -109,7 +108,6 @@ let
     addons = with pkgs; [
       fcitx5-fluent
       (fcitx5-rime.override {
-        inherit (rime-arisa) librime;
         rimeDataPkgs = [ rime-arisa ];
       })
     ];

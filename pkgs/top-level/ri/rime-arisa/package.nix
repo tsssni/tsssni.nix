@@ -4,19 +4,17 @@
   buildEnv,
   runCommand,
   librime,
-  boosta,
   rime-data,
 }:
 let
-  librime' = librime.override { boost = boosta; };
-  env.meta = { inherit (librime'.meta) platforms; };
+  env.meta = { inherit (librime.meta) platforms; };
 
   paths = [
     rime-ice
     rime-moegirl
   ];
 
-  dicts = runCommand "rime-arisa-dicts" (env // { nativeBuildInputs = [ librime' ]; }) ''
+  dicts = runCommand "rime-arisa-dicts" (env // { nativeBuildInputs = [ librime ]; }) ''
     mkdir data && cd data
     for p in ${toString paths}; do
       cp -rs --no-preserve=mode $p/share/rime-data/. .
@@ -32,7 +30,7 @@ let
     name = "rime-arisa-dev";
     inherit paths;
     nativeBuildInputs = [
-      librime'
+      librime
     ];
     postBuild = ''
       ln -s ${./rime_ice.custom.yaml} $out/share/rime-data/rime_ice.custom.yaml
@@ -50,7 +48,7 @@ let
     '';
   };
 in
-runCommand "rime-arisa" (env // { passthru.librime = librime'; }) ''
+runCommand "rime-arisa" env ''
   mkdir -p $out/share
   cp -rL ${dev}/share/rime-data $out/share/
   cd $out/share/rime-data
