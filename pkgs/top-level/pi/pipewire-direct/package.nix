@@ -6,6 +6,9 @@
   webrtc-audio-processing,
 }:
 pipewire.overrideAttrs (prev: {
+  meta = prev.meta // {
+    outputsToInstall = [ "out" ];
+  };
   buildInputs = lib.subtractLists [
     ffmpeg-headless
     libmysofa

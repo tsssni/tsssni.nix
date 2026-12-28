@@ -12,13 +12,13 @@
     radv = pkgs.jovianPackages.mesa-radv;
     scx = pkgs.scx.rustscheds;
     nu-completions = config.home-manager.users.deck.tsssni.intef.shell.completions;
-    jovian = pkgs.linkFarmFromDrvs "jovian" (
-      with pkgs.jovianPackages;
-      [
+    jovian = pkgs.linkFarm "jovian" {
+      inherit (pkgs.jovianPackages)
         dmemcg-booster
         galileo-mura
         gamescope
         gamescope-session
+        gamescope-wsi
         inputplumber
         jovian-updater-logo-helper
         mangohud
@@ -29,7 +29,7 @@
         steamos-manager
         vpower
         wireplumber
-      ]
-    );
+        ;
+    };
   };
 }
