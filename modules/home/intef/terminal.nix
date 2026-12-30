@@ -38,7 +38,7 @@ in
           {
             key = "C";
             mods = "Super";
-            action = "Copy";
+            chars = builtins.fromJSON ''"\u001b[57376u"'';
           }
           {
             key = "V";

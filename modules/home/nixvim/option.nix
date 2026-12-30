@@ -16,7 +16,16 @@ in
       vim.o.cmdheight = 0
     '';
 
+    keymaps = [
+      {
+        mode = "x";
+        key = "<F13>";
+        action = ''"+y'';
+      }
+    ];
+
     globals = {
+      clipboard = "osc52";
       editorconfig = false;
       loaded_gzip = 1;
       loaded_man = 1;
